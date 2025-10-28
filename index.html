@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbiology and Parasitology - Chapter 7 Practice Quiz (150 Items)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base styles for the responsive and accessible design */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Softer, complementary green gradient */
+            background: linear-gradient(135deg, #004d40, #5cd685);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem; /* Smaller padding on mobile */
+        }
+        .glass-container {
+            /* Glass UI base styles */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem; /* Smaller padding on mobile */
+            width: 100%;
+            max-width: 800px;
+            color: #f0f9ff; /* Soft white text */
+        }
+        @media (min-width: 640px) { /* Tailwind 'sm' breakpoint */
+            body {
+                padding: 2rem;
+            }
+            .glass-container {
+                padding: 2.5rem; /* Larger padding on desktop */
+            }
+        }
+        .glass-button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .glass-button:active {
+            transform: translateY(0);
+        }
+        .correct {
+            background-color: #10b981 !important; /* Calmer green for correct */
+            color: #064e3b !important;
+        }
+        .incorrect {
+            background-color: #f87171 !important; /* Soft red for incorrect */
+            color: #7f1d1d !important;
+        }
+        .disabled-button {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-300 selection:text-green-900">
+    <div class="glass-container flex flex-col items-center">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-6 sm:mb-8 text-center drop-shadow-lg">Microbiology and Parasitology - Chapter 7 Practice Quiz (150 Items)</h1>
+
+        <!-- Quiz Item List (Default View) -->
+        <div id="item-list" class="w-full">
+            <h2 class="text-xl sm:text-2xl text-center mb-4">Select an Item to Start From (<span id="total-items-display">150</span> Total)</h2>
+            <div id="item-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-6 max-h-[70vh] overflow-y-auto p-2 rounded-lg bg-gray-800/20">
+                <!-- Item buttons will be generated here -->
+            </div>
+        </div>
+
+        <!-- Quiz Application (Hidden by default) -->
+        <div id="quiz-app" class="w-full hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg sm:text-xl font-bold">Item <span id="item-number">1</span></h2>
+                <div class="text-lg sm:text-xl font-bold">Score: <span id="score">0</span></div>
+            </div>
+
+            <div id="question-card" class="bg-gray-800/20 p-4 sm:p-6 rounded-xl shadow-inner mb-6">
+                <p id="question-text" class="text-base sm:text-xl font-medium mb-4 sm:mb-6 leading-relaxed">Question text goes here.</p>
+                <div id="options-container" class="space-y-3 sm:space-y-4">
+                    <!-- Options will be injected here by JS -->
+                </div>
+            </div>
+
+            <p id="feedback-text" class="text-center font-bold text-base sm:text-lg mb-4 hidden"></p>
+            
+            <div class="flex justify-center space-x-4">
+                <button id="next-button" onclick="loadNextQuestion()" class="glass-button px-5 py-2 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg font-semibold shadow-lg hidden">Next Item (Enter)</button>
+                <button id="reset-button" onclick="showItemList()" class="glass-button px-5 py-2 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg font-semibold shadow-lg hidden">Back to Item List</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+    {
+        "id": 1,
+        "question": "What is the ability to ward off disease caused by microbes or environmental \nagents?",
+        "options": [
+            "A. Susceptibility",
+            "B. Resistance",
+            "C. Pathogenicity",
+            "D. Virulence"
+        ],
+        "correctAnswer": "B. Resistance"
+    },
+    {
+        "id": 2,
+        "question": "What term describes the lack of immunity or resistance to disease?",
+        "options": [
+            "A. Innate  \nImmunity",
+            "B. Adaptive Immunity",
+            "C. Susceptibility",
+            "D. Tolerance"
+        ],
+        "correctAnswer": "C. Susceptibility"
+    },
+    {
+        "id": 3,
+        "question": "Which type of immunity is present at birth, provides rapid, nonspecific \nresponses, and has no memory response?",
+        "options": [
+            "A. Adaptive Immunity",
+            "B. Innate \nImmunity",
+            "C. Active Immunity",
+            "D. Passive Immunity"
+        ],
+        "correctAnswer": "B. Innate \nImmunity"
+    },
+    {
+        "id": 4,
+        "question": "Innate immunity involves which line of defenses?",
+        "options": [
+            "A. First-line defenses only",
+            "B. Second-line defenses only",
+            "C. First-line and second-line defenses",
+            "D. Third-\nline defenses only"
+        ],
+        "correctAnswer": "C. First-line and second-line defenses"
+    },
+    {
+        "id": 5,
+        "question": "Which of the following are examples of first-line defenses in innate \nimmunity?",
+        "options": [
+            "A. Natural killer cells",
+            "B. Skin and mucous membranes",
+            "C. Phagocytes",
+            "D. Antimicrobial substances"
+        ],
+        "correctAnswer": "B. Skin and mucous membranes"
+    },
+    {
+        "id": 6,
+        "question": "Which of the following are examples of second-line defenses in innate \nimmunity?",
+        "options": [
+            "A. Skin and mucous membranes",
+            "B. T and B lymphocytes",
+            "C. Inflammation, fever, and phagocytes",
+            "D. Antibodies and memory cells"
+        ],
+        "correctAnswer": "C. Inflammation, fever, and phagocytes"
+    },
+    {
+        "id": 7,
+        "question": "Which type of immunity provides a slower, specific response to microbes \nthat breach innate defense?",
+        "options": [
+            "A. Innate Immunity",
+            "B. Passive Immunity",
+            "C. Adaptive Immunity",
+            "D. Genetic Resistance"
+        ],
+        "correctAnswer": "C. Adaptive Immunity"
+    },
+    {
+        "id": 8,
+        "question": "What key feature is involved in Adaptive Immunity, allowing for a faster \nresponse to future attacks by the same pathogen?",
+        "options": [
+            "A. Nonspecific response",
+            "B. Rapid response",
+            "C. Memory",
+            "D. Inflammation"
+        ],
+        "correctAnswer": "C. Memory"
+    },
+    {
+        "id": 9,
+        "question": "What types of white blood cells are primarily involved in adaptive immunity?",
+        "options": [
+            "A. Natural killer cells",
+            "B. Macrophages and Neutrophils",
+            "C. T and B \nlymphocytes",
+            "D. Basophils and Eosinophils"
+        ],
+        "correctAnswer": "C. T and B \nlymphocytes"
+    },
+    {
+        "id": 10,
+        "question": "Innate immunity mechanisms are activated by what receptors on defensive \ncells?",
+        "options": [
+            "A. T cell receptors (TCRs)",
+            "B. B cell receptors (BCRs)",
+            "C. Toll-like receptors  \n(TLRs)",
+            "D. Cytokine receptors **"
+        ],
+        "correctAnswer": "C. Toll-like receptors  \n(TLRs)"
+    },
+    {
+        "id": 11,
+        "question": "TLRs recognize microbial components known as:",
+        "options": [
+            "A. Antigens",
+            "B. Antibodies",
+            "C. Pathogen-associated molecular patterns (PAMPs)",
+            "D. Haptens"
+        ],
+        "correctAnswer": "C. Pathogen-associated molecular patterns (PAMPs)"
+    },
+    {
+        "id": 12,
+        "question": "Which of the following is an example of a PAMP recognized by TLRs?",
+        "options": [
+            "A. Lipopolysaccharides (LPS) on gram-negative bacteria",
+            "B. Human DNA",
+            "C. Plasma proteins",
+            "D. Host cell membranes"
+        ],
+        "correctAnswer": "A. Lipopolysaccharides (LPS) on gram-negative bacteria"
+    },
+    {
+        "id": 13,
+        "question": "What molecules are released by defensive cells (macrophages, dendritic \ncells) upon PAMP recognition, which regulate immune responses and \ntrigger inflammation?",
+        "options": [
+            "A. Antibodies",
+            "B. Chemokines",
+            "C. Cytokines",
+            "D. Hormones"
+        ],
+        "correctAnswer": "C. Cytokines"
+    },
+    {
+        "id": 14,
+        "question": "Which two types of cells connect the innate and adaptive immune systems?",
+        "options": [
+            "A. T cells and B cells",
+            "B. Natural killer cells and Basophils",
+            "C. Macrophages and  \ndendritic cells",
+            "D. Neutrophils and Eosinophils"
+        ],
+        "correctAnswer": "C. Macrophages and  \ndendritic cells"
+    },
+    {
+        "id": 15,
+        "question": "Cytokines released by defensive cells activate which adaptive immune cells?",
+        "options": [
+            "A. Natural Killer cells",
+            "B. Phagocytes",
+            "C. T and B cells",
+            "D. Mast cells"
+        ],
+        "correctAnswer": "C. T and B cells"
+    },
+    {
+        "id": 16,
+        "question": "What interactive relationship between innate and adaptive immunity forms \na 'supersystem' for defense?",
+        "options": [
+            "A. Competition",
+            "B. Synergy",
+            "C. Antagonism",
+            "D. Independence"
+        ],
+        "correctAnswer": "B. Synergy"
+    },
+    {
+        "id": 17,
+        "question": "What constitutes the body's initial barriers against environmental pathogens  \n(first line of defense)?",
+        "options": [
+            "A. Natural killer cells and phagocytes",
+            "B. Skin and \nmucous membranes",
+            "C. T and B cells",
+            "D. Complement system"
+        ],
+        "correctAnswer": "B. Skin and \nmucous membranes"
+    },
+    {
+        "id": 18,
+        "question": "The protection provided by the skin and mucous membranes involves both:",
+        "options": [
+            "A. Chemical and biological factors",
+            "B. Physical and chemical factors",
+            "C. Cellular  \nand molecular factors",
+            "D. Mechanical and inflammatory factors"
+        ],
+        "correctAnswer": "B. Physical and chemical factors"
+    },
+    {
+        "id": 19,
+        "question": "Which part of the skin is composed of dermis and epidermis and provides a \nstrong barrier?",
+        "options": [
+            "A. Dermis only",
+            "B. Epidermis only",
+            "C. Skin (the largest organ)",
+            "D. Hypodermis"
+        ],
+        "correctAnswer": "C. Skin (the largest organ)"
+    },
+    {
+        "id": 20,
+        "question": "What is the viscous glycoprotein secreted by mucous membranes that \nprevents them from drying out?",
+        "options": [
+            "A. Keratin",
+            "B. Sebum",
+            "C. Mucus",
+            "D. Lysozyme"
+        ],
+        "correctAnswer": "C. Mucus"
+    },
+    {
+        "id": 21,
+        "question": "What is the name of the cells that secrete mucus in the mucous \nmembranes?",
+        "options": [
+            "A. Keratinocytes",
+            "B. Goblet cells",
+            "C. Macrophages",
+            "D. Dendritic \ncells"
+        ],
+        "correctAnswer": "B. Goblet cells"
+    },
+    {
+        "id": 22,
+        "question": "The thin layers at the top of the skin's epidermis contain:",
+        "options": [
+            "A. Melanin",
+            "B. Collagen",
+            "C. Keratin",
+            "D. Elastin"
+        ],
+        "correctAnswer": "C. Keratin"
+    },
+    {
+        "id": 23,
+        "question": "The region below the epidermis of the skin is called the:",
+        "options": [
+            "A. Hypodermis",
+            "B. Basement membrane",
+            "C. Dermis",
+            "D. Connective tissue"
+        ],
+        "correctAnswer": "C. Dermis"
+    },
+    {
+        "id": 24,
+        "question": "What apparatus continuously produces and drains tears to wash away \nmicrobes from the eye surface?",
+        "options": [
+            "A. Conjunctiva",
+            "B. Ciliary apparatus",
+            "C. Lacrimal apparatus",
+            "D. Salivary glands"
+        ],
+        "correctAnswer": "C. Lacrimal apparatus"
+    },
+    {
+        "id": 25,
+        "question": "Excess tears produced in response to irritants help to:",
+        "options": [
+            "A. Increase \ntemperature",
+            "B. Dilute and remove pathogens",
+            "C. Enhance microbial \ncolonization",
+            "D. Promote phagocytosis"
+        ],
+        "correctAnswer": "B. Dilute and remove pathogens"
+    },
+    {
+        "id": 26,
+        "question": "Saliva washes away microorganisms from the teeth and mouth, preventing:",
+        "options": [
+            "A. Inflammation",
+            "B. Microbial colonization",
+            "C. Phagocytosis",
+            "D. Acid production"
+        ],
+        "correctAnswer": "B. Microbial colonization"
+    },
+    {
+        "id": 27,
+        "question": "In the respiratory tract, what traps microorganisms entering the system?",
+        "options": [
+            "A. Cilia",
+            "B. Epiglottis",
+            "C. Mucus",
+            "D. Alveoli"
+        ],
+        "correctAnswer": "C. Mucus"
+    },
+    {
+        "id": 28,
+        "question": "What structure in the lower respiratory tract pushes trapped particles \nupward to the throat for expulsion?",
+        "options": [
+            "A. Phagocytes",
+            "B. Ciliary escalator",
+            "C. Esophagus",
+            "D. Trachea"
+        ],
+        "correctAnswer": "B. Ciliary escalator"
+    },
+    {
+        "id": 29,
+        "question": "What prevents the entry of microorganisms into the lower respiratory tract \nduring swallowing?",
+        "options": [
+            "A. Uvula",
+            "B. Tonsils",
+            "C. Epiglottis",
+            "D. Larynx"
+        ],
+        "correctAnswer": "C. Epiglottis"
+    },
+    {
+        "id": 30,
+        "question": "In the external ear canal, what helps trap dust, insects, microbes, and water?",
+        "options": [
+            "A. Lysozyme",
+            "B. Hair and earwax (cerumen)",
+            "C. Tympanic membrane",
+            "D. Ossicles"
+        ],
+        "correctAnswer": "B. Hair and earwax (cerumen)"
+    },
+    {
+        "id": 31,
+        "question": "How does the urinary tract cleanse the urethra?",
+        "options": [
+            "A. Secretion of lysozyme",
+            "B. Production of an acidic environment",
+            "C. Urine flow",
+            "D. Phagocytosis"
+        ],
+        "correctAnswer": "C. Urine flow"
+    },
+    {
+        "id": 32,
+        "question": "What process in the gastrointestinal tract involves coordinated contractions \nto move food and expel wastes?",
+        "options": [
+            "A. Vomiting",
+            "B. Diarrhea",
+            "C. Defecation",
+            "D. Peristalsis"
+        ],
+        "correctAnswer": "D. Peristalsis"
+    },
+    {
+        "id": 33,
+        "question": "Vomiting and diarrhea are responses to microbial toxins that help to:",
+        "options": [
+            "A. Increase absorption of nutrients",
+            "B. Expel harmful substances from the body",
+            "C. Promote microbial attachment",
+            "D. Enhance peristalsis"
+        ],
+        "correctAnswer": "B. Expel harmful substances from the body"
+    },
+    {
+        "id": 34,
+        "question": "What can damage cilia, inhibiting the ciliary escalator and increasing \ninfection risk?",
+        "options": [
+            "A. Mucus",
+            "B. Cigarette smoke",
+            "C. Saliva",
+            "D. Water"
+        ],
+        "correctAnswer": "B. Cigarette smoke"
+    },
+    {
+        "id": 35,
+        "question": "Devices like catheters can obstruct urine flow and lead to potential:",
+        "options": [
+            "A. Gastrointestinal infections",
+            "B. Respiratory infections",
+            "C. Urinary tract \ninfections",
+            "D. Skin infections"
+        ],
+        "correctAnswer": "C. Urinary tract \ninfections"
+    },
+    {
+        "id": 36,
+        "question": "What substance, produced by sebaceous glands, forms a protective layer on \nthe skin and contains fatty acids?",
+        "options": [
+            "A. Keratin",
+            "B. Mucus",
+            "C. Sebum",
+            "D. Cerumen"
+        ],
+        "correctAnswer": "C. Sebum"
+    },
+    {
+        "id": 37,
+        "question": "The fatty acids in sebum inhibit the growth of what types of microbes?",
+        "options": [
+            "A. Only viruses",
+            "B. Pathogenic bacteria and fungi",
+            "C. Only parasites",
+            "D. All \nmicroorganisms"
+        ],
+        "correctAnswer": "B. Pathogenic bacteria and fungi"
+    },
+    {
+        "id": 38,
+        "question": "The low pH of the skin (3-5) helps to:",
+        "options": [
+            "A. Promote microbial growth",
+            "B. Discourage microbial growth",
+            "C. Neutralize stomach acid",
+            "D. Increase blood \nflow"
+        ],
+        "correctAnswer": "B. Discourage microbial growth"
+    },
+    {
+        "id": 39,
+        "question": "Perspiration from sweat glands contains which enzyme that breaks down \nbacterial cell walls, particularly of gram-positive bacteria?",
+        "options": [
+            "A. Protease",
+            "B. Lipase",
+            "C. Lysozyme",
+            "D. Amylase"
+        ],
+        "correctAnswer": "C. Lysozyme"
+    },
+    {
+        "id": 40,
+        "question": "Lysozyme is present in sweat and which other body fluids?",
+        "options": [
+            "A. Blood plasma \nand lymph",
+            "B. Tears, saliva, and nasal secretions",
+            "C. Gastric juice and urine",
+            "D. Vaginal secretions"
+        ],
+        "correctAnswer": "B. Tears, saliva, and nasal secretions"
+    },
+    {
+        "id": 41,
+        "question": "Earwax provides chemical protection due to its mixture of fatty acids, which \ncreates what kind of environment?",
+        "options": [
+            "A. Alkaline pH",
+            "B. High pH",
+            "C. Neutral pH",
+            "D. Low pH"
+        ],
+        "correctAnswer": "D. Low pH"
+    },
+    {
+        "id": 42,
+        "question": "In addition to lysozyme, saliva contains antimicrobial substances like urea, \nuric acid, and which antibodies that prevent microbial attachment?",
+        "options": [
+            "A. IgG",
+            "B. IgA",
+            "C. IgM",
+            "D. IgE"
+        ],
+        "correctAnswer": "B. IgA"
+    },
+    {
+        "id": 43,
+        "question": "Saliva's slightly acidic pH (6.55-6.85) also serves to:",
+        "options": [
+            "A. Promote bacterial \ngrowth",
+            "B. Inhibit microbial growth",
+            "C. Digest food",
+            "D. Neutralize stomach acid"
+        ],
+        "correctAnswer": "B. Inhibit microbial growth"
+    },
+    {
+        "id": 44,
+        "question": "Gastric juice is highly acidic, with a pH of:",
+        "options": [
+            "A. 7.0",
+            "B. 1.2-3.0",
+            "C. 5.0-6.0",
+            "D. 8.0-9.0"
+        ],
+        "correctAnswer": "B. 1.2-3.0"
+    },
+    {
+        "id": 1,
+        "question": "2-3.0\n45.Which bacterium can neutralize stomach acid, leading to gastritis and \nulcers?",
+        "options": [
+            "A. Staphylococcus aureus",
+            "B. Clostridium difficile",
+            "C. Helicobacter pylori",
+            "D. Treponema pallidum"
+        ],
+        "correctAnswer": "C. Helicobacter pylori"
+    },
+    {
+        "id": 46,
+        "question": "What creates the acidic environment (pH 3-5) in vaginal secretions, inhibiting  \nmicrobial growth?",
+        "options": [
+            "A. Lysozyme",
+            "B. Lactic acid produced by Lactobacillus spp.",
+            "C. Gastric juice",
+            "D. Sebum"
+        ],
+        "correctAnswer": "B. Lactic acid produced by Lactobacillus spp."
+    },
+    {
+        "id": 47,
+        "question": "Urine contains lysozyme and has a slightly acidic pH (around 6), which helps \nto:",
+        "options": [
+            "A. Promote inflammation",
+            "B. Attract phagocytes",
+            "C. Inhibit microbial \ngrowth",
+            "D. Increase blood flow"
+        ],
+        "correctAnswer": "C. Inhibit microbial \ngrowth"
+    },
+    {
+        "id": 48,
+        "question": "What are the microbes that reside on or in the body without causing \ndisease?",
+        "options": [
+            "A. Pathogens",
+            "B. Opportunistic pathogens",
+            "C. Normal microbiota",
+            "D. Parasites"
+        ],
+        "correctAnswer": "C. Normal microbiota"
+    },
+    {
+        "id": 49,
+        "question": "Normal microbiota play a role in preventing the overgrowth of harmful \npathogens, although they are not technically part of what system?",
+        "options": [
+            "A. Digestive system",
+            "B. Innate immune system",
+            "C. Adaptive immune system",
+            "D. Lymphatic system"
+        ],
+        "correctAnswer": "B. Innate immune system"
+    },
+    {
+        "id": 50,
+        "question": "What key role of normal microbiota involves outcompeting pathogens for \nattachment sites and nutrients?",
+        "options": [
+            "A. Production of antimicrobial substances",
+            "B. Immune system development",
+            "C. Competitive exclusion",
+            "D. Commensalism"
+        ],
+        "correctAnswer": "C. Competitive exclusion"
+    },
+    {
+        "id": 51,
+        "question": "E. coli in the intestines produce what substances that inhibit or kill \npathogens?",
+        "options": [
+            "A. Hydrogen peroxide",
+            "B. Lactic acid",
+            "C. Bacteriocins",
+            "D. Lysozyme"
+        ],
+        "correctAnswer": "C. Bacteriocins"
+    },
+    {
+        "id": 52,
+        "question": "What substance does Lactobacillus in the vagina produce, which is effective \nagainst infections like Chlamydia trachomatis  and Candida albicans ?",
+        "options": [
+            "A. Lactic \nacid",
+            "B. Hydrogen peroxide",
+            "C. Bacteriocins",
+            "D. Sebum"
+        ],
+        "correctAnswer": "B. Hydrogen peroxide"
+    },
+    {
+        "id": 53,
+        "question": "The immune system depends on the presence of microbiota, even before \nwhat event?",
+        "options": [
+            "A. Infection",
+            "B. Phagocytosis",
+            "C. Birth",
+            "D. Inflammation"
+        ],
+        "correctAnswer": "C. Birth"
+    },
+    {
+        "id": 54,
+        "question": "What relationship is described as one where one organism benefits while \nthe other is unaffected?",
+        "options": [
+            "A. Mutualism",
+            "B. Parasitism",
+            "C. Commensalism",
+            "D. Symbiosis"
+        ],
+        "correctAnswer": "C. Commensalism"
+    },
+    {
+        "id": 55,
+        "question": "Commensal microbes can cause disease under certain conditions, making \nthem known as:",
+        "options": [
+            "A. Strict pathogens",
+            "B. Opportunistic pathogens",
+            "C. Transient \nflora",
+            "D. Normal flora"
+        ],
+        "correctAnswer": "B. Opportunistic pathogens"
+    },
+    {
+        "id": 56,
+        "question": "Which of the following is an example of a microbe that can act as an \nopportunistic pathogen?",
+        "options": [
+            "A. Lactobacillus spp.",
+            "B. Clostridium difficile",
+            "C. E. coli",
+            "D. Treponema pallidum"
+        ],
+        "correctAnswer": "C. E. coli"
+    },
+    {
+        "id": 57,
+        "question": "What are live microbial cultures that provide beneficial effects, often \nadministered with prebiotics?",
+        "options": [
+            "A. Antibiotics",
+            "B. Probiotics",
+            "C. Bacteriocins",
+            "D. Vaccines"
+        ],
+        "correctAnswer": "B. Probiotics"
+    },
+    {
+        "id": 58,
+        "question": "Lactic Acid Bacteria (LAB)  have shown effectiveness in preventing diarrhea \nand colonization by which specific bacterium during antibiotic therapy?",
+        "options": [
+            "A. Staphylococcus aureus",
+            "B. Salmonella enterica",
+            "C. Pseudomonas aeruginosa",
+            "D. Candida albicans"
+        ],
+        "correctAnswer": "B. Salmonella enterica"
+    },
+    {
+        "id": 59,
+        "question": "What is the process in red bone marrow where stem cells produce blood \ncells, including myeloid and lymphoid stem cells?",
+        "options": [
+            "A. Phagocytosis",
+            "B. Chemotaxis",
+            "C. Hematopoiesis",
+            "D. Diapedesis"
+        ],
+        "correctAnswer": "C. Hematopoiesis"
+    },
+    {
+        "id": 60,
+        "question": "What is the key role of White Blood Cells (WBCs) or Leukocytes?",
+        "options": [
+            "A. Carry \nOxygen",
+            "B. Aid in blood clotting",
+            "C. Immune defense",
+            "D. Produce plasma"
+        ],
+        "correctAnswer": "C. Immune defense"
+    },
+    {
+        "id": 61,
+        "question": "Which type of white blood cell (WBC) is involved in inflammation and allergic  \nresponses by releasing histamine?",
+        "options": [
+            "A. Neutrophils",
+            "B. Eosinophils",
+            "C. Basophils",
+            "D. Monocytes"
+        ],
+        "correctAnswer": "C. Basophils"
+    },
+    {
+        "id": 62,
+        "question": "Which WBCs fight parasitic infections and participate in allergic responses?",
+        "options": [
+            "A. Neutrophils",
+            "B. Eosinophils",
+            "C. Lymphocytes",
+            "D. Monocytes"
+        ],
+        "correctAnswer": "B. Eosinophils"
+    },
+    {
+        "id": 63,
+        "question": "Which WBCs become macrophages after leaving the blood and are key for \nphagocytosis?",
+        "options": [
+            "A. Neutrophils",
+            "B. Basophils",
+            "C. Monocytes",
+            "D. Lymphocytes"
+        ],
+        "correctAnswer": "C. Monocytes"
+    },
+    {
+        "id": 64,
+        "question": "Which cells, found in the skin, mucous membranes, and lymph nodes, \nphagocytize microbes and initiate adaptive immune responses?",
+        "options": [
+            "A. Plasma \ncells",
+            "B. Dendritic cells",
+            "C. Mast cells",
+            "D. Red blood cells"
+        ],
+        "correctAnswer": "B. Dendritic cells"
+    },
+    {
+        "id": 65,
+        "question": "Which lymphocytes kill infected or tumor cells by inducing cytolysis or \napoptosis?",
+        "options": [
+            "A. T cells",
+            "B. B cells",
+            "C. Natural Killer (NK) cells",
+            "D. Macrophages"
+        ],
+        "correctAnswer": "C. Natural Killer (NK) cells"
+    },
+    {
+        "id": 66,
+        "question": "Which type of WBC is highly phagocytic, motile, and active in the initial \nstages of infection?",
+        "options": [
+            "A. Monocytes",
+            "B. Basophils",
+            "C. Neutrophils",
+            "D. T cells"
+        ],
+        "correctAnswer": "C. Neutrophils"
+    },
+    {
+        "id": 67,
+        "question": "What term describes an increased white blood cell count in response to \ninfection?",
+        "options": [
+            "A. Leukopenia",
+            "B. Leukocytosis",
+            "C. Anemia",
+            "D. Thrombocytosis"
+        ],
+        "correctAnswer": "B. Leukocytosis"
+    },
+    {
+        "id": 68,
+        "question": "What diagnostic measure helps in diagnosing infections and conditions \naffecting immune function by measuring the percentage of each type of \nwhite blood cell?",
+        "options": [
+            "A. Complete Blood Count (CBC)",
+            "B. Platelet count",
+            "C. Hematocrit",
+            "D. Differential White Blood Cell Count"
+        ],
+        "correctAnswer": "D. Differential White Blood Cell Count"
+    },
+    {
+        "id": 69,
+        "question": "The Lymphatic System plays a key role in immune responses by housing:",
+        "options": [
+            "A. Red blood cells and platelets",
+            "B. Muscle cells and nerve cells",
+            "C. Lymphocytes \n(T cells, B cells) and phagocytic cells",
+            "D. Epithelial cells"
+        ],
+        "correctAnswer": "C. Lymphocytes \n(T cells, B cells) and phagocytic cells"
+    },
+    {
+        "id": 70,
+        "question": "Which lymphoid tissue aggregations are located in the throat and small \nintestine, respectively?",
+        "options": [
+            "A. Thymus and Appendix",
+            "B. Spleen and Tonsils",
+            "C. Tonsils and Peyer's Patches",
+            "D. Lymph nodes and Red bone marrow"
+        ],
+        "correctAnswer": "C. Tonsils and Peyer's Patches"
+    },
+    {
+        "id": 71,
+        "question": "Which organ contains lymphocytes and macrophages that monitor the \nblood for pathogens and toxins?",
+        "options": [
+            "A. Thymus",
+            "B. Spleen",
+            "C. Peyer's Patches",
+            "D. Appendix"
+        ],
+        "correctAnswer": "B. Spleen"
+    },
+    {
+        "id": 72,
+        "question": "What is the site for T cell maturation, also containing dendritic cells and \nmacrophages?",
+        "options": [
+            "A. Spleen",
+            "B. Red bone marrow",
+            "C. Lymph node",
+            "D. Thymus"
+        ],
+        "correctAnswer": "D. Thymus"
+    },
+    {
+        "id": 73,
+        "question": "Lymph fluid is derived from what fluid?",
+        "options": [
+            "A. Blood plasma",
+            "B. Interstitial fluid",
+            "C. Cytoplasm",
+            "D. Cerebrospinal fluid"
+        ],
+        "correctAnswer": "B. Interstitial fluid"
+    },
+    {
+        "id": 74,
+        "question": "Lymphatic vessels have one-way valves to ensure lymph flow toward which \norgan?",
+        "options": [
+            "A. Lungs",
+            "B. Kidneys",
+            "C. Heart",
+            "D. Liver"
+        ],
+        "correctAnswer": "C. Heart"
+    },
+    {
+        "id": 75,
+        "question": "Lymph ultimately returns to the bloodstream via the thoracic duct and what \nother duct?",
+        "options": [
+            "A. Cystic duct",
+            "B. Right lymphatic duct",
+            "C. Urethra",
+            "D. Bile duct"
+        ],
+        "correctAnswer": "B. Right lymphatic duct"
+    },
+    {
+        "id": 76,
+        "question": "What are the bean-shaped structures that act as filtration points, trapping \nmicrobes and containing T cells, B cells, macrophages, and dendritic cells?",
+        "options": [
+            "A. Tonsils",
+            "B. Thymus",
+            "C. Lymph nodes",
+            "D. Spleen"
+        ],
+        "correctAnswer": "C. Lymph nodes"
+    },
+    {
+        "id": 77,
+        "question": "What process is the second line of defense mechanism where cells ingest \nmicroorganisms or debris?",
+        "options": [
+            "A. Chemotaxis",
+            "B. Inflammation",
+            "C. Phagocytosis",
+            "D. Opsonization"
+        ],
+        "correctAnswer": "C. Phagocytosis"
+    },
+    {
+        "id": 78,
+        "question": "Fixed macrophages reside in specific tissues, while free macrophages  have \nwhat function?",
+        "options": [
+            "A. Produce antibodies",
+            "B. Initiate allergic responses",
+            "C. Roam \nto infection sites",
+            "D. Carry oxygen"
+        ],
+        "correctAnswer": "C. Roam \nto infection sites"
+    },
+    {
+        "id": 79,
+        "question": "What is the first stage of phagocytosis, where phagocytes are chemically \nattracted to infection sites?",
+        "options": [
+            "A. Adherence",
+            "B. Chemotaxis",
+            "C. Ingestion",
+            "D. Digestion"
+        ],
+        "correctAnswer": "B. Chemotaxis"
+    },
+    {
+        "id": 80,
+        "question": "In chemotaxis, phagocytes are attracted by microbial products, damaged \ncells, cytokines, and which other proteins?",
+        "options": [
+            "A. Hemoglobin",
+            "B. Complement \nproteins",
+            "C. Antibodies",
+            "D. Hormones"
+        ],
+        "correctAnswer": "B. Complement \nproteins"
+    },
+    {
+        "id": 81,
+        "question": "In the adherence stage of phagocytosis, phagocytes attach to microbes via \nTLRs which bind to:",
+        "options": [
+            "A. Host proteins",
+            "B. PAMPs",
+            "C. Lysosomes",
+            "D. Plasma \nmembrane"
+        ],
+        "correctAnswer": "B. PAMPs"
+    },
+    {
+        "id": 82,
+        "question": "What process enhances adherence by coating microbes with proteins?",
+        "options": [
+            "A. Chemotaxis",
+            "B. Ingestion",
+            "C. Opsonization",
+            "D. Diapedesis"
+        ],
+        "correctAnswer": "C. Opsonization"
+    },
+    {
+        "id": 83,
+        "question": "During ingestion, phagocytes extend what structures to engulf microbes, \nforming a phagosome?",
+        "options": [
+            "A. Cilia",
+            "B. Flagella",
+            "C. Microvilli",
+            "D. Pseudopods"
+        ],
+        "correctAnswer": "D. Pseudopods"
+    },
+    {
+        "id": 84,
+        "question": "In the digestion stage, the phagosome fuses with what structure to form a \nphagolysosome?",
+        "options": [
+            "A. Mitochondria",
+            "B. Nucleus",
+            "C. Lysosomes",
+            "D. Endoplasmic \nreticulum"
+        ],
+        "correctAnswer": "C. Lysosomes"
+    },
+    {
+        "id": 85,
+        "question": "Which of the following is an example of a lysosomal enzyme that breaks \ndown the ingested microbe?",
+        "options": [
+            "A. Lysozyme",
+            "B. Catalase",
+            "C. Peroxidase",
+            "D. Urease"
+        ],
+        "correctAnswer": "A. Lysozyme"
+    },
+    {
+        "id": 86,
+        "question": "What toxic compounds are produced by enzymes in the oxidative burst to \ndestroy ingested microbes?",
+        "options": [
+            "A. Carbon dioxide",
+            "B. Superoxide radicals and \nnitric oxide",
+            "C. Simple water",
+            "D. Sugars"
+        ],
+        "correctAnswer": "B. Superoxide radicals and \nnitric oxide"
+    },
+    {
+        "id": 87,
+        "question": "After digestion, the residual body containing indigestible material \ndischarges waste outside the phagocyte in what stage?",
+        "options": [
+            "A. Chemotaxis",
+            "B. Waste removal",
+            "C. Adherence",
+            "D. Ingestion"
+        ],
+        "correctAnswer": "B. Waste removal"
+    },
+    {
+        "id": 88,
+        "question": "What is a local defensive response triggered by damage to body tissues \n(microbial, physical, or chemical)?",
+        "options": [
+            "A. Phagocytosis",
+            "B. Fever",
+            "C. Inflammation",
+            "D. Chemotaxis"
+        ],
+        "correctAnswer": "C. Inflammation"
+    },
+    {
+        "id": 89,
+        "question": "According to the acronym PRISH, Redness is a sign of inflammation caused \nby:",
+        "options": [
+            "A. Accumulation of fluids",
+            "B. Increased blood flow to the affected area",
+            "C. Release of chemicals stimulating nerve endings",
+            "D. Localized loss of function"
+        ],
+        "correctAnswer": "B. Increased blood flow to the affected area"
+    },
+    {
+        "id": 90,
+        "question": "Swelling (edema)  during inflammation results from the accumulation of:",
+        "options": [
+            "A. Nerve endings",
+            "B. Heat",
+            "C. Fluids",
+            "D. Toxins"
+        ],
+        "correctAnswer": "C. Fluids"
+    },
+    {
+        "id": 91,
+        "question": "What is the function of inflammation that involves walling off the spread of \nharmful agents?",
+        "options": [
+            "A. Repair damaged tissues",
+            "B. Destroy injurious agents",
+            "C. Limit the spread of harmful agents",
+            "D. Cause pain"
+        ],
+        "correctAnswer": "C. Limit the spread of harmful agents"
+    },
+    {
+        "id": 92,
+        "question": "What is the type of inflammation that has a rapid onset, lasts for a few days \nto weeks, and is typically mild and self-limiting?",
+        "options": [
+            "A. Chronic inflammation",
+            "B. Acute inflammation",
+            "C. Systemic inflammation",
+            "D. Local inflammation"
+        ],
+        "correctAnswer": "B. Acute inflammation"
+    },
+    {
+        "id": 93,
+        "question": "Acute inflammation is dominated by which type of white blood cell?",
+        "options": [
+            "A. Monocytes",
+            "B. Macrophages",
+            "C. Lymphocytes",
+            "D. Neutrophils"
+        ],
+        "correctAnswer": "D. Neutrophils"
+    },
+    {
+        "id": 94,
+        "question": "What type of inflammation has a slow development, lasts months or years, \nand is dominated by monocytes and macrophages?",
+        "options": [
+            "A. Acute inflammation",
+            "B. Chronic inflammation",
+            "C. Systemic inflammation",
+            "D. Local inflammation"
+        ],
+        "correctAnswer": "B. Chronic inflammation"
+    },
+    {
+        "id": 95,
+        "question": "In the first stage of inflammation, what causes redness and heat?",
+        "options": [
+            "A. Increased permeability",
+            "B. Vasodilation (widening of blood vessels)",
+            "C. Nerve \ndamage",
+            "D. Fluid accumulation"
+        ],
+        "correctAnswer": "B. Vasodilation (widening of blood vessels)"
+    },
+    {
+        "id": 96,
+        "question": "Increased permeability of blood vessels allows defensive substances from \nthe blood to enter tissues, causing:",
+        "options": [
+            "A. Redness",
+            "B. Heat",
+            "C. Swelling (edema)",
+            "D. Pain"
+        ],
+        "correctAnswer": "C. Swelling (edema)"
+    },
+    {
+        "id": 97,
+        "question": "What is the vasoactive mediator released by mast cells, basophils, and \nplatelets that promotes vasodilation and increased permeability?",
+        "options": [
+            "A. Kinins",
+            "B. Prostaglandins",
+            "C. Histamine",
+            "D. Leukotrienes"
+        ],
+        "correctAnswer": "C. Histamine"
+    },
+    {
+        "id": 98,
+        "question": "Which vasoactive mediators found in blood plasma cause vasodilation and \nattract phagocytes?",
+        "options": [
+            "A. Histamine",
+            "B. Kinins",
+            "C. Prostaglandins",
+            "D. Cytokines"
+        ],
+        "correctAnswer": "B. Kinins"
+    },
+    {
+        "id": 99,
+        "question": "Which mediators are released by damaged cells, enhance the effects of \nhistamine and kinins, and contribute to pain?",
+        "options": [
+            "A. Leukotrienes",
+            "B. Prostaglandins",
+            "C. Cytokines",
+            "D. Complement"
+        ],
+        "correctAnswer": "B. Prostaglandins"
+    },
+    {
+        "id": 100,
+        "question": "Leukotrienes, produced by mast cells and basophils, increase blood \nvessel permeability and help which cells adhere to pathogens?",
+        "options": [
+            "A. Red blood \ncells",
+            "B. Epithelial cells",
+            "C. Phagocytes",
+            "D. Nerve cells"
+        ],
+        "correctAnswer": "C. Phagocytes"
+    },
+    {
+        "id": 101,
+        "question": "What term describes the process where phagocytes stick to the inner \nwalls of blood vessels due to cytokines altering adhesion molecules?",
+        "options": [
+            "A. Chemotaxis",
+            "B. Diapedesis",
+            "C. Margination",
+            "D. Phagocytosis"
+        ],
+        "correctAnswer": "C. Margination"
+    },
+    {
+        "id": 102,
+        "question": "What is the process where phagocytes squeeze through the blood \nvessel walls and move toward the damaged area?",
+        "options": [
+            "A. Margination",
+            "B. Diapedesis",
+            "C. Chemotaxis",
+            "D. Opsonization"
+        ],
+        "correctAnswer": "B. Diapedesis"
+    },
+    {
+        "id": 103,
+        "question": "Dead phagocytes and tissue form what substance, which is eventually  \nabsorbed or expelled?",
+        "options": [
+            "A. Pus",
+            "B. Lymph",
+            "C. Plasma",
+            "D. Clot"
+        ],
+        "correctAnswer": "A. Pus"
+    },
+    {
+        "id": 104,
+        "question": "Tissue repair completes only after:",
+        "options": [
+            "A. Phagocytes start migration",
+            "B. Vasodilation begins",
+            "C. Harmful substances are removed",
+            "D. Pain subsides"
+        ],
+        "correctAnswer": "C. Harmful substances are removed"
+    },
+    {
+        "id": 105,
+        "question": "If stromal cells (supporting connective tissue) dominate during tissue  \nrepair, what forms, potentially interfering with normal tissue function?",
+        "options": [
+            "A. Near-perfect tissue",
+            "B. Parenchymal cells",
+            "C. Scar tissue (fibrosis)",
+            "D. New \nblood vessels"
+        ],
+        "correctAnswer": "C. Scar tissue (fibrosis)"
+    },
+    {
+        "id": 106,
+        "question": "What proteins are produced by the liver in response to inflammation \nand include C-reactive protein and fibrinogen?",
+        "options": [
+            "A. Acute-phase proteins",
+            "B. Complement proteins",
+            "C. Interferons",
+            "D. Antibodies"
+        ],
+        "correctAnswer": "A. Acute-phase proteins"
+    },
+    {
+        "id": 107,
+        "question": "Chronic inflammation  may lead to what, caused by fibroblasts \nsynthesizing collagen fibers?",
+        "options": [
+            "A. Acute phase protein production",
+            "B. Tissue \nregeneration",
+            "C. Scar-tissue (fibrosis)",
+            "D. Cytolysis"
+        ],
+        "correctAnswer": "C. Scar-tissue (fibrosis)"
+    },
+    {
+        "id": 108,
+        "question": "What is a systemic response to infection, characterized by an \nabnormally high body temperature?",
+        "options": [
+            "A. Inflammation",
+            "B. Phagocytosis",
+            "C. Fever",
+            "D. Edema"
+        ],
+        "correctAnswer": "C. Fever"
+    },
+    {
+        "id": 109,
+        "question": "What acts as the body's thermostat, typically set at 37∘C (98.6∘F)?",
+        "options": [
+            "A. Spleen",
+            "B. Thymus",
+            "C. Hypothalamus",
+            "D. Pituitary gland"
+        ],
+        "correctAnswer": "C. Hypothalamus"
+    },
+    {
+        "id": 110,
+        "question": "When phagocytes ingest gram-negative bacteria, they release what \ncomponent from the bacterial cell wall?",
+        "options": [
+            "A. Peptidoglycan",
+            "B. Flagellin",
+            "C. Lipopolysaccharides (LPS)",
+            "D. Capsule"
+        ],
+        "correctAnswer": "C. Lipopolysaccharides (LPS)"
+    },
+    {
+        "id": 111,
+        "question": "LPS stimulates phagocytes to release which cytokines that trigger the \nhypothalamus to reset the body's thermostat?",
+        "options": [
+            "A. Interferon-alpha (IFN-α)",
+            "B. Interleukin-1 (IL-1) and tumor necrosis factor-alpha (TNF-α)",
+            "C. Interleukin-4 \n(IL-4)",
+            "D. Chemokines"
+        ],
+        "correctAnswer": "B. Interleukin-1 (IL-1) and tumor necrosis factor-alpha (TNF-α)"
+    },
+    {
+        "id": 112,
+        "question": "The release of which substances by the hypothalamus ultimately \nresets the body's thermostat to a higher temperature during fever?",
+        "options": [
+            "A. Histamine",
+            "B. Prostaglandins",
+            "C. Kinins",
+            "D. Leukotrienes"
+        ],
+        "correctAnswer": "B. Prostaglandins"
+    },
+    {
+        "id": 113,
+        "question": "In the Crisis Phase of fever, what heat-loss mechanisms are \nemployed to reduce the temperature after the hypothalamus resets to 37∘C?",
+        "options": [
+            "A. Shivering and vasoconstriction",
+            "B. Vasodilation and sweating",
+            "C. Increased \nmetabolic rate",
+            "D. Release of pyrogens"
+        ],
+        "correctAnswer": "B. Vasodilation and sweating"
+    },
+    {
+        "id": 114,
+        "question": "Interleukin-1 (IL-1) stimulates the increased production of what type \nof cell, key players in adaptive immunity?",
+        "options": [
+            "A. Red blood cells",
+            "B. T cells",
+            "C. Platelets",
+            "D. Neutrophils"
+        ],
+        "correctAnswer": "B. T cells"
+    },
+    {
+        "id": 115,
+        "question": "A high body temperature enhances the antiviral activity of:",
+        "options": [
+            "A. Antibodies",
+            "B. Interferons",
+            "C. Complement",
+            "D. Lysozyme"
+        ],
+        "correctAnswer": "B. Interferons"
+    },
+    {
+        "id": 116,
+        "question": "High body temperature increases the production of transferrins, \nwhich bind iron, limiting the availability of iron for:",
+        "options": [
+            "A. Host cell growth",
+            "B. Microbial growth",
+            "C. Antibody production",
+            "D. Phagocytosis"
+        ],
+        "correctAnswer": "B. Microbial growth"
+    },
+    {
+        "id": 117,
+        "question": "What is a potential complication of fever, especially dangerous for \nelderly individuals with cardiopulmonary disease?",
+        "options": [
+            "A. Bradycardia",
+            "B. Tachycardia (rapid heart rate)",
+            "C. Hypothermia",
+            "D. Vasoconstriction"
+        ],
+        "correctAnswer": "B. Tachycardia (rapid heart rate)"
+    },
+    {
+        "id": 118,
+        "question": "Death can occur if body temperature rises above which range?",
+        "options": [
+            "A. 37−38∘C",
+            "B. 39−40∘C",
+            "C. 42−43∘C",
+            "D. 44−46∘C (112−114∘F)"
+        ],
+        "correctAnswer": "D. 44−46∘C (112−114∘F)"
+    },
+    {
+        "id": 119,
+        "question": "What is the group of over 30 proteins produced by the liver that \ncirculates in blood and tissues and helps defend against pathogens?",
+        "options": [
+            "A. Acute-phase proteins",
+            "B. Complement system",
+            "C. Cytokines",
+            "D. Siderophores"
+        ],
+        "correctAnswer": "B. Complement system"
+    },
+    {
+        "id": 120,
+        "question": "Complement activation begins with what process?",
+        "options": [
+            "A. Production of \nantibodies",
+            "B. Splitting of complement proteins into fragments (e.g., C3 splits  \ninto C3a and C3b)",
+            "C. Release of histamine",
+            "D. Viral replication"
+        ],
+        "correctAnswer": "B. Splitting of complement proteins into fragments (e.g., C3 splits  \ninto C3a and C3b)"
+    },
+    {
+        "id": 121,
+        "question": "The Classical Pathway  of complement activation is triggered when:",
+        "options": [
+            "A. Mannose-binding lectin (MBL) binds to microbes",
+            "B. Phagocytes release \ncytokines",
+            "C. Antibodies bind to antigens",
+            "D. C3 splits spontaneously"
+        ],
+        "correctAnswer": "C. Antibodies bind to antigens"
+    },
+    {
+        "id": 122,
+        "question": "In the Lectin Pathway , what protein is produced by the liver after \nmacrophages ingest microbes and release cytokines?",
+        "options": [
+            "A. Complement factor \nB",
+            "B. Mannose-binding lectin (MBL)",
+            "C. Fibrinogen",
+            "D. Transferrin"
+        ],
+        "correctAnswer": "B. Mannose-binding lectin (MBL)"
+    },
+    {
+        "id": 123,
+        "question": "Which outcome of complement activation involves C5b binding with \nC6, C7, C8, and C9 to form the Membrane Attack Complex (MAC) ?",
+        "options": [
+            "A. Opsonization",
+            "B. Inflammation",
+            "C. Chemotaxis",
+            "D. Cytolysis"
+        ],
+        "correctAnswer": "D. Cytolysis"
+    },
+    {
+        "id": 124,
+        "question": "What makes gram-negative bacteria more susceptible to cytolysis by \nthe MAC?",
+        "options": [
+            "A. Their thick peptidoglycan layer",
+            "B. Their thinner peptidoglycan \nlayer",
+            "C. Their capsule",
+            "D. Their production of endotoxins"
+        ],
+        "correctAnswer": "B. Their thinner peptidoglycan \nlayer"
+    },
+    {
+        "id": 125,
+        "question": "In the outcome of complement activation known as Opsonization, \nwhich complement fragment binds to the surface of a microbe, acting as an \nopsonin?",
+        "options": [
+            "A. C5a",
+            "B. C3a",
+            "C. C3b",
+            "D. C9"
+        ],
+        "correctAnswer": "C. C3b"
+    },
+    {
+        "id": 126,
+        "question": "C3b binding to a microbe surface enhances phagocytosis because \nphagocytes have receptors for:",
+        "options": [
+            "A. Antibodies",
+            "B. C3b",
+            "C. C5a",
+            "D. MAC"
+        ],
+        "correctAnswer": "B. C3b"
+    },
+    {
+        "id": 127,
+        "question": "Which complement fragments bind to mast cells, causing the release \nof histamine and other chemicals that increase blood vessel permeability \n(leading to inflammation)?",
+        "options": [
+            "A. C6 and C7",
+            "B. C3b and C5b",
+            "C. C3a and C5a",
+            "D. C8  \nand C9"
+        ],
+        "correctAnswer": "C. C3a and C5a"
+    },
+    {
+        "id": 128,
+        "question": "C5a is a powerful chemotactic factor  that attracts which cells to the \nsite of infection?",
+        "options": [
+            "A. Red blood cells",
+            "B. B cells",
+            "C. Phagocytes",
+            "D. Platelets"
+        ],
+        "correctAnswer": "C. Phagocytes"
+    },
+    {
+        "id": 129,
+        "question": "What type of proteins in the blood and on cells (e.g., CD59) tightly \nregulate the complement system, preventing damage to host tissues?",
+        "options": [
+            "A. Acute-phase proteins",
+            "B. Regulatory proteins",
+            "C. Immunoglobulins",
+            "D. Adhesion molecules"
+        ],
+        "correctAnswer": "B. Regulatory proteins"
+    },
+    {
+        "id": 130,
+        "question": "Deficiencies in complement proteins C5-C9 increase susceptibility to \nwhich specific bacterial infections?",
+        "options": [
+            "A. Staphylococcus aureus",
+            "B. Streptococcus \npyogenes",
+            "C. Neisseria meningitidis  and Neisseria gonorrhoeae",
+            "D. Clostridium \ndifficile"
+        ],
+        "correctAnswer": "C. Neisseria meningitidis  and Neisseria gonorrhoeae"
+    },
+    {
+        "id": 131,
+        "question": "Which complement deficiency is rare but leads to recurrent infections \nwith pyogenic (pus-producing) bacteria?",
+        "options": [
+            "A. C1 deficiency",
+            "B. C3 deficiency",
+            "C. C4 deficiency",
+            "D. C9 deficiency"
+        ],
+        "correctAnswer": "B. C3 deficiency"
+    },
+    {
+        "id": 132,
+        "question": "Some bacteria evade the complement system by producing capsules \ncontaining what substance, which prevents opsonization and MAC \nformation?",
+        "options": [
+            "A. Lipopolysaccharides",
+            "B. Sialic acid",
+            "C. Peptidoglycan",
+            "D. Flagellin"
+        ],
+        "correctAnswer": "B. Sialic acid"
+    },
+    {
+        "id": 133,
+        "question": "What are the cytokines (proteins) produced by certain animal cells \nthat play a crucial role in viral defense?",
+        "options": [
+            "A. Prostaglandins",
+            "B. Kinins",
+            "C. Interferons",
+            "D. Chemokines"
+        ],
+        "correctAnswer": "C. Interferons"
+    },
+    {
+        "id": 134,
+        "question": "Human interferons are species-specific , meaning they protect \nhuman cells but not those of other species, but they act against:",
+        "options": [
+            "A. A narrow  \nrange of specific viruses",
+            "B. A wide range of viruses",
+            "C. Only bacterial \ninfections",
+            "D. Only fungal infections"
+        ],
+        "correctAnswer": "B. A wide range of viruses"
+    },
+    {
+        "id": 135,
+        "question": "Alpha Interferon (IFN- α) and Beta Interferon (IFN- β) are produced \nby which cells in response to viral infections?",
+        "options": [
+            "A. Lymphocytes",
+            "B. Macrophages",
+            "C. Virus-infected cells",
+            "D. Neutrophils"
+        ],
+        "correctAnswer": "C. Virus-infected cells"
+    },
+    {
+        "id": 136,
+        "question": "IFN-α and IFN-β induce neighboring cells to produce what type of \nproteins that inhibit viral replication?",
+        "options": [
+            "A. Transferrins",
+            "B. Antiviral proteins \n(AVPs)",
+            "C. Lysozyme",
+            "D. Antibodies"
+        ],
+        "correctAnswer": "B. Antiviral proteins \n(AVPs)"
+    },
+    {
+        "id": 137,
+        "question": "Gamma Interferon (IFN- γ), produced by lymphocytes, primarily \nactivates which cells and enhances their ability to destroy bacteria and \ntumor cells?",
+        "options": [
+            "A. Neutrophils and macrophages",
+            "B. T cells and B cells",
+            "C. Red \nblood cells",
+            "D. Endothelial cells"
+        ],
+        "correctAnswer": "A. Neutrophils and macrophages"
+    },
+    {
+        "id": 138,
+        "question": "What is a limitation of interferons regarding viruses already inside \ncells?",
+        "options": [
+            "A. They are too strong",
+            "B. They are short-lived",
+            "C. They have no effect",
+            "D. They cause fever"
+        ],
+        "correctAnswer": "C. They have no effect"
+    },
+    {
+        "id": 139,
+        "question": "Which iron-binding protein is found in milk, saliva, and mucus?",
+        "options": [
+            "A. Transferrin",
+            "B. Ferritin",
+            "C. Hemoglobin",
+            "D. Lactoferrin"
+        ],
+        "correctAnswer": "D. Lactoferrin"
+    },
+    {
+        "id": 140,
+        "question": "What proteins do bacteria secrete that bind iron more tightly than \nhost proteins and bring iron into the bacterial cell?",
+        "options": [
+            "A. Transferrins",
+            "B. Hemolysins",
+            "C. Siderophores",
+            "D. Cytokines"
+        ],
+        "correctAnswer": "C. Siderophores"
+    },
+    {
+        "id": 141,
+        "question": "What proteins, released by bacteria like Streptococcus pyogenes , \ndestroy red blood cells to access iron from hemoglobin?",
+        "options": [
+            "A. Siderophores",
+            "B. Hemolysins",
+            "C. Transferrins",
+            "D. Ferritins"
+        ],
+        "correctAnswer": "B. Hemolysins"
+    },
+    {
+        "id": 142,
+        "question": "Antimicrobial Peptides (AMPs)  are short peptides (12-50 amino \nacids) produced by:",
+        "options": [
+            "A. Only humans",
+            "B. Almost all plants and animals",
+            "C. Only \nbacteria and fungi",
+            "D. Only T and B cells"
+        ],
+        "correctAnswer": "B. Almost all plants and animals"
+    },
+    {
+        "id": 143,
+        "question": "Which of the following is a mechanism of action for Antimicrobial \nPeptides (AMPs)?",
+        "options": [
+            "A. Enhancing viral replication",
+            "B. Forming pores in microbial  \nmembranes",
+            "C. Increasing microbial DNA synthesis",
+            "D. Neutralizing stomach \nacid"
+        ],
+        "correctAnswer": "B. Forming pores in microbial  \nmembranes"
+    },
+    {
+        "id": 144,
+        "question": "Dermcidin is an example of a human AMP produced by:",
+        "options": [
+            "A. Platelets",
+            "B. Neutrophils",
+            "C. Sweat glands",
+            "D. Macrophages"
+        ],
+        "correctAnswer": "C. Sweat glands"
+    },
+    {
+        "id": 145,
+        "question": "Defensins and Cathelicidins  are AMPs produced by:",
+        "options": [
+            "A. Sweat glands \nand platelets",
+            "B. Liver and spleen",
+            "C. Neutrophils, macrophages, and \nepithelial cells",
+            "D. Red blood cells"
+        ],
+        "correctAnswer": "C. Neutrophils, macrophages, and \nepithelial cells"
+    },
+    {
+        "id": 146,
+        "question": "A significance of AMPs is that they are highly stable across different \npH ranges and have what effect with other antimicrobial agents?",
+        "options": [
+            "A. Neutralizing effect",
+            "B. Inhibitory effect",
+            "C. Synergistic effects",
+            "D. Antagonistic \neffects"
+        ],
+        "correctAnswer": "C. Synergistic effects"
+    },
+    {
+        "id": 147,
+        "question": "AMPs play a role in immune system function by sequestering what \nsubstance from Gram-negative bacteria to prevent endotoxic shock?",
+        "options": [
+            "A. Peptidoglycan",
+            "B. Lipopolysaccharides (LPS)",
+            "C. Capsule",
+            "D. Sialic acid"
+        ],
+        "correctAnswer": "B. Lipopolysaccharides (LPS)"
+    },
+    {
+        "id": 148,
+        "question": "Unlike antibiotics, microbes do not develop resistance to AMPs even \nwith long-term exposure.",
+        "options": [
+            "A. True",
+            "B. False",
+            "C. Only true for viruses",
+            "D. Only \ntrue for fungi"
+        ],
+        "correctAnswer": "A. True"
+    },
+    {
+        "id": 149,
+        "question": "What concept describes individuals having inherited traits that make \nthem resistant to certain diseases (e.g., sickle cell trait protecting against \nPlasmodium falciparum  malaria)?",
+        "options": [
+            "A. Adaptive Immunity",
+            "B. Competitive \nExclusion",
+            "C. Genetic Resistance",
+            "D. Commensalism"
+        ],
+        "correctAnswer": "C. Genetic Resistance"
+    },
+    {
+        "id": 150,
+        "question": "The very young and the elderly are more susceptible to infections due  \nto what state of their immune systems?",
+        "options": [
+            "A. Overdeveloped or overactive",
+            "B. Undifferentiated",
+            "C. Underdeveloped or weakened",
+            "D. Genetically resistant"
+        ],
+        "correctAnswer": "C. Underdeveloped or weakened"
+    }
+];
+        let currentItemIndex = 0;
+        let score = 0;
+        let answeredCorrectly = false;
+        let questionOrder = [];
+
+        // Element references
+        const quizApp = document.getElementById('quiz-app');
+        const itemList = document.getElementById('item-list');
+        const itemGrid = document.getElementById('item-grid');
+        const itemNumberSpan = document.getElementById('item-number');
+        const scoreSpan = document.getElementById('score');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextButton = document.getElementById('next-button');
+        const resetButton = document.getElementById('reset-button');
+        const totalItemsDisplay = document.getElementById('total-items-display');
+        const totalItems = quizData.length; 
+
+        /**
+         * Shows the item selection list and hides the quiz view.
+         */
+        function showItemList() {
+            quizApp.classList.add('hidden');
+            itemList.classList.remove('hidden');
+            generateItemList();
+        }
+
+        /**
+         * Generates the grid of clickable item buttons.
+         */
+        function generateItemList() {
+            itemGrid.innerHTML = '';
+            totalItemsDisplay.textContent = totalItems;
+            
+            for (let i = 1; i <= totalItems; i++) {
+                const button = document.createElement('button');
+                button.textContent = i;
+                button.className = "glass-button px-2 py-1 rounded-md text-sm font-semibold text-white shadow-lg";
+                // Attach click handler to start quiz from selected item
+                button.onclick = () => startQuizFromItem(i);
+                itemGrid.appendChild(button);
+            }
+        }
+
+        /**
+         * Starts the quiz sequence from a specific item ID.
+         * @param {number} itemId The ID of the item to start from.
+         */
+        function startQuizFromItem(itemId) {
+            itemList.classList.add('hidden');
+            quizApp.classList.remove('hidden');
+            score = 0;
+            scoreSpan.textContent = score;
+
+            // Find the starting index
+            const startIndex = quizData.findIndex(item => item.id === itemId);
+            if (startIndex !== -1) {
+                // Slice the quizData to start from the selected index
+                questionOrder = quizData.slice(startIndex);
+                currentItemIndex = 0;
+                loadNextQuestion();
+            }
+        }
+
+        /**
+         * Loads the next question in the sequence or ends the quiz.
+         */
+        function loadNextQuestion() {
+            if (currentItemIndex >= questionOrder.length) {
+                endQuiz();
+                return;
+            }
+
+            answeredCorrectly = false;
+            feedbackText.classList.add('hidden');
+            nextButton.classList.add('hidden');
+            resetButton.textContent = "Back to Item List"; 
+            resetButton.onclick = showItemList; 
+            resetButton.classList.remove('hidden'); 
+
+            const currentItem = questionOrder[currentItemIndex];
+            itemNumberSpan.textContent = currentItem.id;
+            questionText.textContent = currentItem.question;
+            optionsContainer.innerHTML = '';
+
+            currentItem.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                // Add a data attribute to easily target the buttons for keyboard focus
+                button.setAttribute('data-option-index', index); 
+                button.className = "glass-button w-full text-left px-6 py-3 rounded-lg shadow-md hover:bg-white/25 active:bg-white/30 text-base sm:text-lg";
+                button.onclick = () => checkAnswer(button, option, currentItem.correctAnswer);
+                optionsContainer.appendChild(button);
+            });
+            // Focus on the first option button for quick keyboard selection
+            optionsContainer.querySelector('button')?.focus();
+        }
+
+        /**
+         * Checks the user's selected answer against the correct answer.
+         * @param {HTMLButtonElement} selectedButton The button element clicked by the user.
+         * @param {string} selectedAnswer The text of the selected option.
+         * @param {string} correctAnswer The text of the correct answer.
+         */
+        function checkAnswer(selectedButton, selectedAnswer, correctAnswer) {
+            if (answeredCorrectly) return;
+
+            const allButtons = optionsContainer.querySelectorAll('button');
+            allButtons.forEach(button => {
+                button.classList.add('disabled-button');
+                button.disabled = true;
+                // Remove focus to prevent unintended "Enter" key presses on a disabled button
+                button.blur(); 
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                selectedButton.classList.add('correct');
+                score++;
+                scoreSpan.textContent = score;
+                feedbackText.textContent = "Correct!";
+                feedbackText.classList.remove('hidden');
+                answeredCorrectly = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+                const correctButton = Array.from(allButtons).find(btn => btn.textContent === correctAnswer);
+                if (correctButton) {
+                    correctButton.classList.add('correct');
+                }
+                feedbackText.textContent = "Incorrect. The correct answer is: " + correctAnswer;
+                feedbackText.classList.remove('hidden');
+            }
+
+            nextButton.classList.remove('hidden');
+            nextButton.focus(); // Focus the next button for immediate keypress action
+            currentItemIndex++;
+        }
+
+        /**
+         * Displays the quiz completion screen.
+         */
+        function endQuiz() {
+            questionText.textContent = "Quiz Complete!";
+            optionsContainer.innerHTML = `<p class="text-center text-lg sm:text-xl">You have finished the quiz! Your final score is <span class="font-bold">${score}</span> out of ${questionOrder.length} questions answered in this session.</p>`;
+            nextButton.classList.add('hidden');
+            resetButton.textContent = "Restart/Change Item";
+            resetButton.onclick = showItemList; 
+            resetButton.classList.remove('hidden');
+        }
+
+        /**
+         * Global event listener for keyboard controls.
+         * Allows pressing Enter to proceed if the Next Button is visible.
+         */
+        document.addEventListener('keydown', (event) => {
+            // Check if the quiz is active (quiz-app is not hidden)
+            if (!quizApp.classList.contains('hidden')) {
+                // If the 'Enter' key is pressed
+                if (event.key === 'Enter') {
+                    // Check if the Next Button is visible (meaning the question has been answered)
+                    if (!nextButton.classList.contains('hidden')) {
+                        event.preventDefault(); // Prevent default browser behavior
+                        loadNextQuestion();
+                    }
+                }
+            }
+        });
+        
+        // Initial call to generate the item list when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            generateItemList();
+            showItemList(); // Default view on load
+        });
+    </script>
+</body>
+</html>
